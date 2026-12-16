@@ -19,7 +19,8 @@ function listenerKey(r) {
 
 function shouldStore(r) {
   // HEAD and other methods are not plays.
-  if (r.method !== 'GET') {
+  // The loopback clip request already uses proxy_store on its outer request.
+  if (r.method !== 'GET' || r.remoteAddress === '127.0.0.1') {
     return '';
   }
 

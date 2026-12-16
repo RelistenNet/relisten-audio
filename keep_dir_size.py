@@ -8,9 +8,9 @@ Usage:
   keep_dir_size.py /var/cache --max-size 500G --dry-run
   keep_dir_size.py /var/cache /tmp/cache 500G        # legacy positional size
 
-This file is deployed on the relisten2 server with a crontab to keep the files under control.
+This file is deployed on the relisten2 server with a root crontab to keep the files under control.
 
-0 * * * * python3 /home/alecgorge/keep_dir_size.py /home/alecgorge/music/archive.org/ /home/alecgorge/music/phish.in/ --max-size 2.4T >> /home/alecgorge/keep_dir_size.log 2>&1
+0 * * * * python3 /home/alecgorge/keep_dir_size.py /home/alecgorge/music/archive.org/ /home/alecgorge/music/phish.in/ /home/alecgorge/music/clips/v1/ --max-size 2.4T >> /home/alecgorge/keep_dir_size.log 2>&1
 """
 
 import argparse
